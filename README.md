@@ -19,6 +19,10 @@
   <code>https://doom.manifest.build/mcp</code>
 </p>
 
+<p align="center">
+  <img src="assets/doom-chatgpt-demo.gif" alt="DOOM running in ChatGPT" width="600"/>
+</p>
+
 ---
 
 ## Use it in ChatGPT
