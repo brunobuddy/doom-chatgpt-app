@@ -1,66 +1,98 @@
-# DOOM for ChatGPT
+<p align="center">
+  <img src="assets/logo.png" alt="DOOM ChatGPT" width="200"/>
+</p>
 
-Play the classic DOOM (1993) directly in ChatGPT! This MCP server brings the legendary first-person shooter to your AI conversations.
+<h1 align="center">DOOM for ChatGPT</h1>
 
-![DOOM](https://img.shields.io/badge/DOOM-1993-red?style=flat-square)
-![Node.js](https://img.shields.io/badge/Node.js-18+-green?style=flat-square)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
+<p align="center">
+  <strong>Play the legendary DOOM (1993) directly in your ChatGPT conversations</strong>
+</p>
 
-## Getting Started in ChatGPT
+<p align="center">
+  <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License MIT"/>
+  <img src="https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript&logoColor=white" alt="TypeScript"/>
+  <img src="https://img.shields.io/badge/MCP-Server-green" alt="MCP Server"/>
+  <img src="https://img.shields.io/badge/ChatGPT-Ready-74aa9c?logo=openai&logoColor=white" alt="ChatGPT Ready"/>
+</p>
 
-1. **Enable Developer Mode** in ChatGPT settings
-2. **Create a new app** named "DOOM"
-3. **Connect the MCP server** using your server URL (e.g., `http://localhost:3001/mcp`)
-4. **Ask ChatGPT** to play DOOM - the game starts automatically!
+<p align="center">
+  <code>https://doom.manifest.build/mcp</code>
+</p>
+
+---
+
+## Use it in ChatGPT
+
+1. Click on your name, then **Settings** → **Apps** → **Advanced settings** and enable developer mode
+2. Go back, click **Create an app**, name it "Doom", paste the MCP server URL `https://doom.manifest.build/mcp`, select "No auth" and check the box
+3. Start a new chat with `@Doom` and rip and tear!
+
+This fun experiment was made by the [Manifest](https://manifest.build) team — reach out if you'd like your app in ChatGPT too.
+
+---
+
+## Screenshot
+
+<p align="center">
+  <img src="assets/screenshot-doom-chatgpt.png" alt="DOOM gameplay in ChatGPT" width="500"/>
+</p>
+
+---
 
 ## Controls
 
-| Action | Key |
-|--------|-----|
-| Move Forward/Back | Arrow Up/Down |
-| Turn Left/Right | Arrow Left/Right |
-| Fire | Ctrl |
-| Use / Open Doors | Space |
-| Run | Shift |
-| Select Weapon | 1-7 |
-| Menu / Pause | Esc |
+<table align="center">
+  <tr>
+    <th>Key</th>
+    <th>Action</th>
+  </tr>
+  <tr>
+    <td align="center"><kbd>↑</kbd> <kbd>↓</kbd></td>
+    <td>Move Forward / Backward</td>
+  </tr>
+  <tr>
+    <td align="center"><kbd>←</kbd> <kbd>→</kbd></td>
+    <td>Turn Left / Right</td>
+  </tr>
+  <tr>
+    <td align="center"><kbd>Ctrl</kbd></td>
+    <td>Fire</td>
+  </tr>
+  <tr>
+    <td align="center"><kbd>Space</kbd></td>
+    <td>Use / Open Doors</td>
+  </tr>
+  <tr>
+    <td align="center"><kbd>Shift</kbd></td>
+    <td>Run</td>
+  </tr>
+  <tr>
+    <td align="center"><kbd>1</kbd> - <kbd>7</kbd></td>
+    <td>Select Weapon</td>
+  </tr>
+  <tr>
+    <td align="center"><kbd>Esc</kbd></td>
+    <td>Menu / Pause</td>
+  </tr>
+</table>
 
-> **Tip:** Click on the game window to focus it before playing.
+---
 
-## Features
+## Disclaimer
 
-- Browser-based DOOM emulation directly in ChatGPT
-- Auto-start gameplay - no clicks needed
-- Clean, distraction-free interface
-- Classic shareware DOOM included via js-dos
-- Runs entirely in the browser using WebAssembly
+> **Note:** This runs the freely distributable DOOM shareware version, which includes the first episode "Knee-Deep in the Dead." If you enjoy the game, consider purchasing the full version to support id Software!
 
-## Technology Stack
+---
 
-**Backend:**
-- Node.js + TypeScript
-- Express.js
-- MCP SDK (Model Context Protocol)
-- Zod for validation
-
-**Frontend:**
-- TypeScript + Vite
-- js-dos (DOSBox in the browser)
-- HTML5 Canvas
-
-## Setup
-
-### Prerequisites
-
-- Node.js 18+
-- npm
-
-### Installation
+## Installation
 
 ```bash
 npm install
 ```
+
+---
+
+## Usage
 
 ### Development
 
@@ -68,7 +100,7 @@ npm install
 npm run dev
 ```
 
-Runs with nodemon for hot reload on file changes.
+> Starts the server with hot reload using nodemon.
 
 ### Production
 
@@ -77,31 +109,36 @@ npm run build
 npm start
 ```
 
-### Environment Variables
+### Configuration
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `PORT` | `3001` | Server port |
+Set the `PORT` environment variable to customize the server port (defaults to 3001):
 
-## How It Works
+```bash
+PORT=8080 npm start
+```
 
-This project uses the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) to integrate with ChatGPT. When you ask to play DOOM:
+---
 
-1. ChatGPT calls the `playDoom` tool
-2. The server returns an HTML widget with the game
-3. js-dos loads and runs DOOM in a DOSBox emulator
-4. The game starts automatically with a clean UI
+## Tech Stack
+
+<table>
+  <tr>
+    <td><strong>Backend</strong></td>
+    <td>Node.js • TypeScript • Express • MCP SDK • Zod</td>
+  </tr>
+  <tr>
+    <td><strong>Frontend</strong></td>
+    <td>TypeScript • Vite • js-dos • HTML5 Canvas</td>
+  </tr>
+</table>
+
+---
 
 ## Credits
 
-- [js-dos](https://js-dos.com/) - DOS emulator for the browser
-- [id Software](https://www.idsoftware.com/) - Original DOOM creators
+Built with [js-dos](https://js-dos.com/) (DOSBox in the browser) and inspired by [id Software](https://www.idsoftware.com/)'s legendary creation.
 
-## Legal
-
-DOOM shareware is freely distributable. The shareware version includes the first episode "Knee-Deep in the Dead."
-
-If you enjoy the game, consider purchasing the full version to support the developers!
+---
 
 ## License
 
